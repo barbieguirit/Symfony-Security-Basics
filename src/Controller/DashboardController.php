@@ -9,10 +9,12 @@ use App\Repository\CustomerRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'app_dashboard')]
+    #[IsGranted('ROLE_USER')]  // ✅ Added for Activity 2 - protects the route
     public function index(
         ProductRepository $productRepository,
         OrderRepository $orderRepository,
@@ -65,5 +67,12 @@ class DashboardController extends AbstractController
             'topProducts' => $topProducts,
             'recentOrders' => $recentOrders,
         ]);
+    }
+
+    #[Route('/logout', name: 'app_logout')]
+    public function logout(): void
+    {
+        // This method can be blank - Symfony will intercept this route
+        throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 }

@@ -5,6 +5,64 @@
 
 {% block content %}
 <style>
+    /* Activity 2: Authentication Alert Styles */
+    .auth-alert {
+        margin-bottom: 24px;
+        border-radius: 16px;
+        padding: 20px 28px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        border: 2px solid;
+        animation: slideDown 0.4s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .auth-alert.admin {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border-color: #28a745;
+        color: #155724;
+    }
+
+    .auth-alert.user {
+        background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+        border-color: #17a2b8;
+        color: #0c5460;
+    }
+
+    .auth-alert-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .auth-alert-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .auth-alert-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .auth-alert-message {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0;
+        padding-left: 44px;
+    }
+
     .dashboard-wrapper {
         min-height: 100vh;
         padding: 30px 20px;
@@ -416,6 +474,33 @@
 
 <div class="dashboard-wrapper">
     <div style="max-width: 1400px; margin: 0 auto;">
+        
+        {# ============================================= #}
+        {# Activity 2: Role-Based Authentication Message #}
+        {# ============================================= #}
+        {% if is_granted('ROLE_ADMIN') %}
+            <div class="auth-alert admin">
+                <div class="auth-alert-header">
+                    <svg class="auth-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                    <h4 class="auth-alert-title">Admin Access</h4>
+                </div>
+                <p class="auth-alert-message">You are logged in as Admin. You have full access.</p>
+            </div>
+        {% else %}
+            <div class="auth-alert user">
+                <div class="auth-alert-header">
+                    <svg class="auth-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <h4 class="auth-alert-title">User Access</h4>
+                </div>
+                <p class="auth-alert-message">You are logged in as Regular User. Limited access granted.</p>
+            </div>
+        {% endif %}
         
         <!-- Dashboard Header -->
         <div class="dashboard-header">

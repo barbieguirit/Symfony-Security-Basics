@@ -3,12 +3,24 @@ security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
-    # User providers - configure based on your User entity
+    # User providers
     providers:
+        # Keep your existing entity provider
         app_user_provider:
             entity:
                 class: App\Entity\User
-                property: email  # or username, depending on your setup
+                property: email
+        
+        # Add in-memory provider for Activity 2
+        in_memory_provider:
+            memory:
+                users:
+                    admin:
+                        password: '$2y$13$wpzd651d7/8OHSPMnrpgUOOG8wbe5RIDyPku5a6rOg3/6eZFKXhrK'  # password: admin123
+                        roles: ['ROLE_ADMIN']
+                    user:
+                        password: '$2y$13$ELSOEN8ANH8tSFVDkPgEiODs5ovNzuBbtDjW.Mvfz0V2CGOyzhknO'  # password: user123
+                        roles: ['ROLE_USER']
 
     # Firewalls
     firewalls:
@@ -18,17 +30,22 @@ security:
         
         main:
             lazy: true
-            provider: app_user_provider
+            # CHANGE THIS to use in_memory_provider for Activity 2
+            provider: in_memory_provider
             
-            # You can add form_login here later for authentication
-            # form_login:
-            #     login_path: app_login
-            #     check_path: app_login
+            # Use HTTP Basic Auth for Activity 2 testing
+            http_basic:
+                realm: Secured Area
+            
+            # Logout configuration
+            logout:
+                path: app_logout
+                target: /
 
-    # 🔒 ACCESS CONTROL - Add this section to protect /dashboard
+    # Access control rules
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }
 
-    # Optional: Define role hierarchy if needed
-    # role_hierarchy:
-    #     ROLE_ADMIN: ROLE_USER
+    # Role hierarchy - allows ROLE_ADMIN to have ROLE_USER permissions
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_USER]
